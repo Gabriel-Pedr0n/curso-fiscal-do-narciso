@@ -848,6 +848,17 @@ html[data-tema=dark] .techs span{color:#f0cf7e}
 @media (max-width:820px){ .form-grid{grid-template-columns:1fr} }
 body.sem-barra-curso .top-block,body.sem-barra-curso .top-progress{visibility:hidden}
 body.sem-barra-curso .top-block{flex:1}
+.brand-name.marca{display:flex;flex-direction:column;gap:.18em;font-family:var(--sans);text-transform:uppercase;line-height:1}
+.brand-name.marca .m1{font-size:.34em;font-weight:700;letter-spacing:.32em;color:var(--gold)}
+.brand-name.marca .m2{font-family:var(--serif);font-size:1em;font-weight:800;letter-spacing:.06em}
+.brand-name.marca .m2::after{content:"";display:block;width:2.2em;height:3px;border-radius:2px;background:var(--gold);margin-top:.28em}
+.sidebar .brand-name.marca{font-size:2rem;align-items:center}
+.sidebar .brand-name.marca .m2::after{margin-left:auto;margin-right:auto}
+.brand-login .brand-name.marca{font-size:2rem}
+.brand-login .brand-name.marca .m1{color:#a8822c}
+.brand-name.marca span{white-space:nowrap}
+@media (max-width:480px){.brand-login .brand-name.marca{font-size:1.45rem}.brand-login .brand-name.marca .m1{letter-spacing:.2em;font-size:.4em}}
+html[data-tema=dark] .brand-login .brand-name.marca .m1{color:var(--gold)}
 </style>
 </head>
 <body>
@@ -861,7 +872,7 @@ body.sem-barra-curso .top-block{flex:1}
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="brand-logo" role="link" tabindex="0" aria-label="Ir para o painel inicial" title="Ir para o painel inicial"></div>
-      <div><div class="brand-name">Plataforma de Cursos do Narça</div></div>
+      <div><div class="brand-name marca"><span class="m1">Plataforma de cursos</span><span class="m2">DO NARÇA</span></div></div>
     </div>
     <nav class="nav" id="nav"></nav>
     <div class="side-user" id="side-user"></div>
@@ -1852,7 +1863,7 @@ function mostrarLogin(){
     botao=criar?'Criar conta e entrar':'Entrar';
   }
   L.innerHTML = `<div class="login-box">
-    <div class="brand brand-login"><div class="cabeca"><div class="brand-logo"></div><div class="balao" role="tooltip">QUEX PAGA DE ESTUDADOR FEIO(A)?!</div></div><div><div class="brand-name">Plataforma de Cursos do Narça</div></div></div>
+    <div class="brand brand-login"><div class="cabeca"><div class="brand-logo"></div><div class="balao" role="tooltip">QUEX PAGA DE ESTUDADOR FEIO(A)?!</div></div><div><div class="brand-name marca"><span class="m1">Plataforma de cursos</span><span class="m2">DO NARÇA</span></div></div></div>
     ${tabs?`<div class="tabs"><button data-action="modo" data-m="entrar" class="${!criar?'active':''}">Entrar</button><button data-action="modo" data-m="criar" class="${criar?'active':''}">Criar conta</button></div>`:''}
     ${criar?'<div class="alert alert-info">Primeiro acesso? Crie sua conta. Seu progresso fica salvo na nuvem e você entra de qualquer aparelho.</div>':''}
     ${titulo}
@@ -1863,7 +1874,7 @@ function mostrarLogin(){
       ${(m==='esqueci'||m==='nova')?'<p style="margin:0 0 .8rem"><a href="#" data-action="voltar-login" class="small">← Voltar para a entrada</a></p>':''}
     </div>
   </div>`;
-  const f=$('#l-email')||$('#l-pass'); if(f) f.focus(); orbitaLogin();
+  const f=$('#l-email')||$('#l-pass'); if(f) f.focus(); $$('.orbita').forEach(o=>o.remove());
 }
 async function enviarLogin(e){
   e.preventDefault();
